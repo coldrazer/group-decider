@@ -1,0 +1,83 @@
+/**
+ * The colour tokens from tokens.css as plain values, for the few places a CSS variable
+ * can't reach: link-preview images (rendered outside the browser) and the browser's
+ * theme colour. tokens.test.ts checks every value here equals tokens.css, so the two
+ * never drift. Components use the Tailwind utilities instead.
+ */
+
+export const light = {
+  canvas: '#faf6f0',
+  surface: '#fffdfa',
+  'surface-sunken': '#f3ede5',
+  line: '#ebe2d7',
+  'line-strong': '#958777',
+  ink: '#241a17',
+  muted: '#6b605a',
+  accent: '#f47b5e',
+  'accent-hover': '#ee6c4e',
+  'on-accent': '#2a1510',
+  'accent-ink': '#b04128',
+  'accent-soft': '#fde6dc',
+  success: '#2f9e6a',
+  'success-ink': '#1b7a4c',
+  'success-soft': '#e3f4ea',
+  danger: '#d64550',
+  'danger-ink': '#b42f3a',
+  'danger-soft': '#fde8e8',
+  veto: '#d64550',
+  'veto-ink': '#a32633',
+  'veto-soft': '#fce4e4',
+  'warn-ink': '#8a5a00',
+  'warn-soft': '#fff1d6',
+  focus: '#b04128',
+  'avatar-1': '#fde6dc',
+  'avatar-2': '#e3f4ea',
+  'avatar-3': '#fff1d6',
+  'avatar-4': '#e6ecfb',
+  'avatar-5': '#f3e6f7',
+  'receipt-paper': '#fffcf5',
+  'receipt-ink': '#241a17',
+  'receipt-muted': '#6b605a',
+  'receipt-line': '#d9cdbd',
+  'receipt-accent': '#b04128',
+  'receipt-success': '#1b7a4c',
+  'receipt-success-soft': '#e3f4ea',
+  'receipt-backdrop': '#fbdccd',
+  'receipt-glow': '#fff3ea',
+  'receipt-shadow': '#4a2e1e',
+} as const;
+
+export type ColorToken = keyof typeof light;
+
+/** Only the tokens the dark scheme changes; the receipt's stay as printed. */
+export const dark = {
+  canvas: '#171412',
+  surface: '#211d1a',
+  'surface-sunken': '#2a2521',
+  line: '#3a332d',
+  'line-strong': '#8a7c6e',
+  ink: '#f5efe8',
+  muted: '#b8ada2',
+  accent: '#ff8466',
+  'accent-hover': '#ff967b',
+  'on-accent': '#2b1a14',
+  'accent-ink': '#ff9c82',
+  'accent-soft': '#3d2219',
+  success: '#4fbf88',
+  'success-ink': '#6fd3a0',
+  'success-soft': '#16301f',
+  danger: '#ff6b6b',
+  'danger-ink': '#ff8a8a',
+  'danger-soft': '#3a1d1f',
+  veto: '#ff6b6b',
+  'veto-ink': '#ff9a9a',
+  'veto-soft': '#4d1f24',
+  'warn-ink': '#f3c46b',
+  'warn-soft': '#3a2d12',
+  focus: '#ff9c82',
+  'avatar-1': '#4a2a1f',
+  'avatar-2': '#1d3b29',
+  'avatar-3': '#45371a',
+  'avatar-4': '#262f4a',
+  'avatar-5': '#3b2742',
+} as const satisfies Partial<Record<ColorToken, string>>;

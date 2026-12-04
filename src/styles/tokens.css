@@ -1,0 +1,214 @@
+/*
+ * Group Decider design tokens: the only file in the app with raw colour values.
+ *
+ * Components use the semantic Tailwind utilities these feed (bg-surface, text-muted,
+ * bg-accent, border-veto…); a test fails the build on a hex, rgb() or hsl() colour
+ * anywhere else in src. Text pairs are checked at 4.5:1 and control borders and focus
+ * rings at 3:1, in both schemes (src/styles/tokens.test.ts). src/styles/tokens.ts
+ * mirrors the values for the places CSS variables can't reach (link-preview images,
+ * the browser's theme colour) and a test keeps the two equal.
+ *
+ * Light is the default; dark follows the device setting.
+ */
+
+:root {
+  /* Surfaces: warm off-white paper, cards a shade lighter, wells a shade darker. */
+  --canvas: #faf6f0;
+  --surface: #fffdfa;
+  --surface-sunken: #f3ede5;
+  --line: #ebe2d7;
+  --line-strong: #958777;
+
+  /* Text. */
+  --ink: #241a17;
+  --muted: #6b605a;
+
+  /* The one accent: soft coral. Filled buttons carry dark text, which reads at 6:1+. */
+  --accent: #f47b5e;
+  --accent-hover: #ee6c4e;
+  --on-accent: #2a1510;
+  --accent-ink: #b04128;
+  --accent-soft: #fde6dc;
+
+  /* Calm green: "nobody hates it", 👍, saved. */
+  --success: #2f9e6a;
+  --success-ink: #1b7a4c;
+  --success-soft: #e3f4ea;
+
+  /* Errors. */
+  --danger: #d64550;
+  --danger-ink: #b42f3a;
+  --danger-soft: #fde8e8;
+
+  /* A vetoed option's card. */
+  --veto: #d64550;
+  --veto-ink: #a32633;
+  --veto-soft: #fce4e4;
+
+  /* Stale data, gentle warnings. */
+  --warn-ink: #8a5a00;
+  --warn-soft: #fff1d6;
+
+  --focus: #b04128;
+
+  /* Voter avatars: tints with ink initials. */
+  --avatar-1: #fde6dc;
+  --avatar-2: #e3f4ea;
+  --avatar-3: #fff1d6;
+  --avatar-4: #e6ecfb;
+  --avatar-5: #f3e6f7;
+
+  /* The Fairness Receipt is printed paper in either scheme, so the PNG never changes. */
+  --receipt-paper: #fffcf5;
+  --receipt-ink: #241a17;
+  --receipt-muted: #6b605a;
+  --receipt-line: #d9cdbd;
+  --receipt-accent: #b04128;
+  --receipt-success: #1b7a4c;
+  --receipt-success-soft: #e3f4ea;
+  --receipt-backdrop: #fbdccd;
+  --receipt-glow: #fff3ea;
+  --receipt-shadow: #4a2e1e;
+
+  /* r g b of the shadow colour (used as rgb(var(--shadow-rgb) / alpha)). */
+  --shadow-rgb: 74 46 30;
+
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --canvas: #171412;
+    --surface: #211d1a;
+    --surface-sunken: #2a2521;
+    --line: #3a332d;
+    --line-strong: #8a7c6e;
+
+    --ink: #f5efe8;
+    --muted: #b8ada2;
+
+    --accent: #ff8466;
+    --accent-hover: #ff967b;
+    --on-accent: #2b1a14;
+    --accent-ink: #ff9c82;
+    --accent-soft: #3d2219;
+
+    --success: #4fbf88;
+    --success-ink: #6fd3a0;
+    --success-soft: #16301f;
+
+    --danger: #ff6b6b;
+    --danger-ink: #ff8a8a;
+    --danger-soft: #3a1d1f;
+
+    --veto: #ff6b6b;
+    --veto-ink: #ff9a9a;
+    --veto-soft: #4d1f24;
+
+    --warn-ink: #f3c46b;
+    --warn-soft: #3a2d12;
+
+    --focus: #ff9c82;
+
+    --avatar-1: #4a2a1f;
+    --avatar-2: #1d3b29;
+    --avatar-3: #45371a;
+    --avatar-4: #262f4a;
+    --avatar-5: #3b2742;
+
+    --shadow-rgb: 0 0 0;
+
+    color-scheme: dark;
+  }
+}
+
+/*
+ * The Tailwind theme. `--color-*: initial` drops Tailwind's default palette, so a class
+ * like bg-red-500 or text-white doesn't exist here: only the semantic colours do.
+ */
+@theme inline {
+  --color-*: initial;
+  --color-canvas: var(--canvas);
+  --color-surface: var(--surface);
+  --color-surface-sunken: var(--surface-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-on-accent: var(--on-accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-accent-soft: var(--accent-soft);
+  --color-success: var(--success);
+  --color-success-ink: var(--success-ink);
+  --color-success-soft: var(--success-soft);
+  --color-danger: var(--danger);
+  --color-danger-ink: var(--danger-ink);
+  --color-danger-soft: var(--danger-soft);
+  --color-veto: var(--veto);
+  --color-veto-ink: var(--veto-ink);
+  --color-veto-soft: var(--veto-soft);
+  --color-warn-ink: var(--warn-ink);
+  --color-warn-soft: var(--warn-soft);
+  --color-focus: var(--focus);
+  --color-avatar-1: var(--avatar-1);
+  --color-avatar-2: var(--avatar-2);
+  --color-avatar-3: var(--avatar-3);
+  --color-avatar-4: var(--avatar-4);
+  --color-avatar-5: var(--avatar-5);
+
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, 'SFMono-Regular', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  /* Spacing: a 4px base (p-1 = 4px, p-2 = 8px…); layouts stick to multiples of 8. */
+  --spacing: 0.25rem;
+
+  /* Type scale (size / line height). */
+  --text-caption: 0.8125rem;
+  --text-caption--line-height: 1.25rem;
+  --text-sm: 0.875rem;
+  --text-sm--line-height: 1.375rem;
+  --text-base: 1rem;
+  --text-base--line-height: 1.5rem;
+  --text-lg: 1.125rem;
+  --text-lg--line-height: 1.75rem;
+  --text-xl: 1.25rem;
+  --text-xl--line-height: 1.75rem;
+  --text-2xl: 1.5rem;
+  --text-2xl--line-height: 1.875rem;
+  --text-3xl: 1.875rem;
+  --text-3xl--line-height: 2.25rem;
+  --text-4xl: 2.25rem;
+  --text-4xl--line-height: 2.5rem;
+  --text-5xl: 3rem;
+  --text-5xl--line-height: 1.05;
+  --text-6xl: 3.75rem;
+  --text-6xl--line-height: 1;
+  --text-7xl: 4.5rem;
+  --text-7xl--line-height: 1;
+
+  /* Radii: 16px controls, 20px tiles, 24px cards, pills fully round. */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-control: 1rem;
+  --radius-tile: 1.25rem;
+  --radius-card: 1.5rem;
+  --radius-sheet: 2rem;
+
+  --shadow-card:
+    0 1px 0 rgb(var(--shadow-rgb) / 0.04), 0 12px 32px -20px rgb(var(--shadow-rgb) / 0.35);
+  --shadow-raised:
+    0 1px 0 rgb(var(--shadow-rgb) / 0.06), 0 18px 40px -18px rgb(var(--shadow-rgb) / 0.45);
+  --shadow-float:
+    0 -1px 0 rgb(var(--shadow-rgb) / 0.05), 0 -16px 36px -20px rgb(var(--shadow-rgb) / 0.4);
+  --shadow-receipt: 0 30px 60px -30px rgb(var(--shadow-rgb) / 0.45);
+
+  --ease-out-back: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out-soft: cubic-bezier(0.2, 0.7, 0.2, 1);
+
+  --animate-rise: rise 520ms var(--ease-out-soft) both;
+  --animate-pop: pop 420ms var(--ease-out-back) both;
+  --animate-shimmer: shimmer 1.4s ease-in-out infinite;
+}
