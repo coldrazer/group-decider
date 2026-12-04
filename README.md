@@ -6,7 +6,8 @@ Settle group decisions in under a minute. A host shares one link; everyone rates
 👍/😐/👎, spends one veto and sets their limits; a fairness engine picks the option nobody hates and
 everyone gets a **Fairness Receipt** that shows the math.
 
-Licensed under the [Apache License 2.0](./LICENSE).
+Licensed for [non-commercial research use only](./LICENSE). Any other use,
+including commercial use, needs a separate written license from the copyright holder.
 
 - How it's built and why: [ARCHITECTURE.md](./ARCHITECTURE.md)
 - Where things stand: [PROGRESS.md](./PROGRESS.md)
