@@ -1,0 +1,24 @@
+# Local Postgres 16 for development and tests: `npm run db:up` / `npm run db:down`.
+# Creates two databases on first start:
+#   group_decider       used by `npm run dev` (DATABASE_URL in .env.local)
+#   group_decider_test  used by `npm test`    (TEST_DATABASE_URL in .env.test.local)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: group_decider
+      POSTGRES_PASSWORD: group_decider
+      POSTGRES_DB: group_decider
+    ports:
+      - '${DB_PORT:-5432}:5432'
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U group_decider -d group_decider']
+      interval: 2s
+      timeout: 3s
+      retries: 30
+
+volumes:
+  pgdata:
